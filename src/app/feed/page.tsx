@@ -40,7 +40,7 @@ const itensMenu = [
   { nome: "Reels", icone: "▶️", href: "/reels" },
   { nome: "Jogos", icone: "🎮", href: "/jogos" },
   { nome: "Marketplace", icone: "🛍️", href: "/marketplace" },
-  { nome: "Life24h", icone: "✨", href: "#" },
+  { nome: "Life24h", icone: "✨", href: "/life24h" },
   { nome: "Segurança", icone: "🛡️", href: "/seguranca" },
   { nome: "Configurações", icone: "⚙️", href: "/configuracoes" },
 ];
