@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LiveViewer from "@/components/live/LiveViewer";
 import { createClient } from "@/lib/supabase/server";
 
 type PostComPerfil = {
@@ -84,21 +85,8 @@ export default async function Life24hPage() {
             Canais transmitindo neste momento
           </p>
 
-          <div className="mt-5 rounded-2xl border border-dashed border-white/15 bg-[#09090f] px-6 py-10 text-center">
-            <div
-              aria-hidden="true"
-              className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-red-500/10 text-2xl"
-            >
-              ●
-            </div>
-            <h3 className="font-semibold text-white">
-              Nenhum canal ao vivo no momento
-            </h3>
-            <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-zinc-400">
-              Quando alguém entrar ao vivo com os óculos, o canal aparece
-              aqui. A transmissão ao vivo começa no app do iPhone, não no
-              navegador.
-            </p>
+          <div className="mt-5">
+            <LiveViewer />
           </div>
         </section>
 
