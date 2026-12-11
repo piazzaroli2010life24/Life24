@@ -47,7 +47,7 @@ const itensMenu = [
 
 function MenuLateral() {
   return (
-    <aside className="min-w-0 max-w-full overflow-hidden rounded-3xl border border-white/10 bg-[#11111a] p-3 shadow-xl shadow-black/20 sm:p-4">
+    <aside className="min-w-0 max-w-full overflow-hidden rounded-2xl border border-white/10 bg-[#11111a] p-2.5 shadow-xl shadow-black/20">
       <div className="mb-3 rounded-xl bg-gradient-to-br from-violet-700 via-purple-600 to-fuchsia-600 p-3 text-white">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70">
           Navegação
@@ -58,7 +58,7 @@ function MenuLateral() {
 
       <nav
         aria-label="Menu principal"
-        className="no-scrollbar flex gap-1.5 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0"
+        className="no-scrollbar flex gap-0.5 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0"
       >
         {itensMenu.map((item) => {
           const indisponivel = item.href === "#";
@@ -67,7 +67,7 @@ function MenuLateral() {
           const conteudo = (
             <>
               <span
-                className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl text-lg ${
+                className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg text-sm ${
                   destaque
                     ? "bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white shadow-md shadow-violet-950/40"
                     : "bg-white/[0.06]"
@@ -99,7 +99,7 @@ function MenuLateral() {
               <span
                 key={item.nome}
                 aria-disabled="true"
-                className="flex shrink-0 cursor-not-allowed items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-600 lg:w-full"
+                className="flex shrink-0 cursor-not-allowed items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-zinc-600 lg:w-full"
               >
                 {conteudo}
               </span>
@@ -110,7 +110,7 @@ function MenuLateral() {
             <Link
               key={item.nome}
               href={item.href}
-              className={`group flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition lg:w-full ${
+              className={`group flex shrink-0 items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition lg:w-full ${
                 destaque
                   ? "border border-violet-400/25 bg-violet-500/10 text-white hover:bg-violet-500/15"
                   : "text-zinc-300 hover:bg-white/[0.06] hover:text-white"
@@ -391,10 +391,10 @@ export default async function FeedPage() {
             </div>
           </section>
 
-          <aside className="hidden min-w-0 space-y-4 xl:block">
-            <section className="relative overflow-hidden rounded-2xl border border-red-500/20 bg-gradient-to-br from-red-500/[0.12] via-[#11111a] to-[#11111a] p-5">
-              <div className="mb-3 flex items-center justify-between">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-red-500/15 text-xl">
+          <aside className="hidden min-w-0 space-y-3 xl:block">
+            <section className="relative overflow-hidden rounded-2xl border border-red-500/20 bg-gradient-to-br from-red-500/[0.12] via-[#11111a] to-[#11111a] p-4">
+              <div className="mb-2 flex items-center justify-between">
+                <span className="grid h-8 w-8 place-items-center rounded-lg bg-red-500/15 text-base">
                   📺
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-red-500/15 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-red-300">
@@ -405,45 +405,45 @@ export default async function FeedPage() {
                   Ao vivo
                 </span>
               </div>
-              <h2 className="font-semibold">LIFE24h ao vivo</h2>
-              <p className="mt-2 text-sm leading-6 text-zinc-400">
+              <h2 className="text-sm font-semibold">LIFE24h ao vivo</h2>
+              <p className="mt-1.5 text-[13px] leading-5 text-zinc-400">
                 Canais transmitindo com os óculos Ray-Ban Meta, 24 horas por
                 dia. Abra e assista em tempo real.
               </p>
               <Link
                 href="/life24h"
-                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-500"
+                className="mt-3 inline-flex items-center gap-2 rounded-lg bg-violet-600 px-3.5 py-2 text-[13px] font-semibold text-white transition hover:bg-violet-500"
               >
                 Abrir canais ao vivo →
               </Link>
             </section>
 
-            <section className="rounded-2xl border border-white/10 bg-[#11111a] p-5">
-              <div className="mb-3 grid h-10 w-10 place-items-center rounded-xl bg-violet-500/10 text-xl">
+            <section className="rounded-2xl border border-white/10 bg-[#11111a] p-4">
+              <div className="mb-2 grid h-8 w-8 place-items-center rounded-lg bg-violet-500/10 text-base">
                 💜
               </div>
-              <h2 className="font-semibold">Bem-vindo à comunidade</h2>
-              <p className="mt-2 text-sm leading-6 text-zinc-400">
+              <h2 className="text-sm font-semibold">Bem-vindo à comunidade</h2>
+              <p className="mt-1.5 text-[13px] leading-5 text-zinc-400">
                 Aqui, cada momento pode virar uma boa conversa. Publique,
                 interaja e acompanhe as novidades.
               </p>
             </section>
 
-            <section className="rounded-2xl border border-violet-400/15 bg-violet-500/[0.07] p-5">
-              <p className="text-sm font-semibold text-violet-200">
+            <section className="rounded-2xl border border-violet-400/15 bg-violet-500/[0.07] p-4">
+              <p className="text-[13px] font-semibold text-violet-200">
                 Um espaço para compartilhar
               </p>
-              <p className="mt-2 text-sm leading-6 text-zinc-400">
+              <p className="mt-1.5 text-[13px] leading-5 text-zinc-400">
                 Publique com respeito e ajude a tornar a comunidade acolhedora
                 para todo mundo.
               </p>
             </section>
 
-            <div className="rounded-2xl border border-white/10 bg-[#11111a] p-5">
+            <div className="rounded-2xl border border-white/10 bg-[#11111a] p-4">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">
                 Dica do Conecta
               </p>
-              <p className="mt-2 text-sm leading-6 text-zinc-300">
+              <p className="mt-1.5 text-[13px] leading-5 text-zinc-300">
                 Uma boa conversa começa com uma publicação. Que tal compartilhar
                 algo do seu dia?
               </p>
