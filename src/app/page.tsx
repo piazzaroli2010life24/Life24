@@ -150,6 +150,28 @@ export default function Home() {
             <div className="absolute inset-4 rounded-[2rem] bg-violet-500/20 blur-2xl" />
 
             <div className="relative rounded-[2rem] border border-white/10 bg-[#12141c]/90 p-5 shadow-2xl shadow-black/30 backdrop-blur sm:p-7">
+              <div className="relative mb-5 overflow-hidden rounded-2xl border border-white/10">
+                <video
+                  src="/hero-oculos.mp4"
+                  poster="/hero-oculos.jpg"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="aspect-video w-full object-cover"
+                />
+                <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-red-600 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                  <span className="relative flex h-1.5 w-1.5">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
+                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
+                  </span>
+                  Ao vivo
+                </span>
+                <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-4 pb-3 pt-8 text-sm font-medium text-white">
+                  Você transmite com os óculos. Quem você ama assiste ao vivo.
+                </p>
+              </div>
+
               <div className="border-b border-white/10 pb-5">
                 <p className="text-sm font-semibold">Sua comunidade</p>
                 <p className="mt-1 text-xs text-gray-500">
