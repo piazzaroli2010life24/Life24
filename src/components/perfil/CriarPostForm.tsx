@@ -111,33 +111,30 @@ export default function CriarPostForm() {
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="bg-white rounded-lg shadow p-4 mb-6 border border-gray-200"
-    >
+    <form onSubmit={handleSubmit} className="flex flex-col gap-3">
       <textarea
         value={content}
         onChange={(e) => setContent(e.target.value)}
         placeholder="No que você está pensando?"
-        className="w-full resize-none border border-gray-300 rounded-md p-2 mb-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.04] p-3 text-sm text-white outline-none placeholder:text-zinc-500 focus:border-violet-400 focus:ring-4 focus:ring-violet-500/15"
         rows={3}
       />
 
       {imagePreview && (
-        <div className="mb-3">
+        <div>
           <img
             src={imagePreview}
             alt="Preview"
-            className="max-h-64 rounded-md object-cover"
+            className="max-h-64 rounded-xl border border-white/10 object-cover"
           />
         </div>
       )}
 
-      {errorMsg && <p className="text-red-600 text-sm mb-3">{errorMsg}</p>}
+      {errorMsg && <p className="text-sm text-red-400">{errorMsg}</p>}
 
-      <div className="flex items-center justify-between">
-        <label className="cursor-pointer text-blue-600 hover:text-blue-700 text-sm font-medium">
-          Adicionar imagem
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <label className="cursor-pointer rounded-full border border-violet-400/30 bg-violet-500/10 px-3.5 py-2 text-sm font-medium text-violet-200 transition hover:bg-violet-500/20">
+          📷 Adicionar imagem
           <input
             type="file"
             accept="image/*"
@@ -149,7 +146,7 @@ export default function CriarPostForm() {
         <button
           type="submit"
           disabled={loading}
-          className="bg-blue-600 text-white px-4 py-2 rounded-md font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-950/30 transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {loading ? "Publicando..." : "Publicar"}
         </button>

@@ -43,10 +43,13 @@ export default function Home() {
 
       <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-6 sm:px-8">
         <Link href="/" className="flex items-center gap-3" aria-label="Página inicial">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500 text-lg font-bold">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 text-lg font-bold shadow-lg shadow-violet-950/40">
             C
           </span>
           <span className="text-lg font-bold tracking-tight">Conecta</span>
+          <span className="hidden rounded-full border border-violet-300/25 bg-violet-500/10 px-2.5 py-1 text-[11px] font-semibold text-violet-200 sm:inline">
+            LIFE24h
+          </span>
         </Link>
 
         {!user && (
@@ -100,6 +103,16 @@ export default function Home() {
                     className="rounded-xl bg-violet-500 px-6 py-3 text-sm font-semibold transition hover:bg-violet-400"
                   >
                     Ir para o Feed
+                  </Link>
+                  <Link
+                    href="/life24h"
+                    className="inline-flex items-center gap-2 rounded-xl border border-red-400/30 bg-red-500/10 px-6 py-3 text-sm font-semibold text-red-200 transition hover:bg-red-500/20"
+                  >
+                    <span className="relative flex h-2 w-2">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-red-400" />
+                    </span>
+                    Ver ao vivo
                   </Link>
                   <Link
                     href="/amigos"
@@ -180,6 +193,26 @@ export default function Home() {
                     </p>
                   </div>
                 </div>
+
+                <Link
+                  href="/life24h"
+                  className="flex items-center gap-4 rounded-2xl border border-red-400/20 bg-red-500/[0.07] p-4 transition hover:border-red-400/40 hover:bg-red-500/[0.12]"
+                >
+                  <span className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-red-500/15 text-xl">
+                    📺
+                    <span className="absolute -right-1 -top-1 flex h-3 w-3">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
+                      <span className="relative inline-flex h-3 w-3 rounded-full bg-red-500" />
+                    </span>
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold">LIFE24h ao vivo</p>
+                    <p className="mt-1 text-xs text-gray-500">
+                      Canais ao vivo com os óculos Ray-Ban Meta
+                    </p>
+                  </div>
+                  <span aria-hidden="true" className="text-gray-500">→</span>
+                </Link>
               </div>
 
               <div className="mt-5 rounded-2xl bg-gradient-to-r from-violet-500/15 to-indigo-500/10 p-4">
@@ -193,7 +226,66 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="relative z-10 border-t border-white/5 px-5 py-5 text-center text-xs text-gray-500">
+      <section className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-16 sm:px-8">
+        <div className="relative overflow-hidden rounded-[2rem] border border-violet-300/15 bg-gradient-to-br from-[#241348] via-[#18112e] to-[#11111a] p-6 shadow-2xl shadow-violet-950/30 sm:p-10">
+          <div
+            aria-hidden="true"
+            className="absolute -right-16 -top-24 h-64 w-64 rounded-full bg-fuchsia-500/20 blur-3xl"
+          />
+          <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_auto]">
+            <div>
+              <p className="inline-flex items-center gap-2 rounded-full bg-red-500/15 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-red-300">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-red-400" />
+                </span>
+                Canais ao vivo
+              </p>
+              <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
+                LIFE24h — a vida acontece ao vivo
+              </h2>
+              <p className="mt-3 max-w-xl text-sm leading-7 text-zinc-300 sm:text-base">
+                Quem está com os óculos Ray-Ban Meta transmite direto da
+                câmera dos óculos, 24 horas por dia. Abra os canais e assista
+                em tempo real, sem instalar nada.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <span className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-xs font-medium text-zinc-300">
+                  🕶️ Ray-Ban Meta Gen 2
+                </span>
+                <span className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-xs font-medium text-zinc-300">
+                  📡 Transmissão em tempo real
+                </span>
+                <span className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-xs font-medium text-zinc-300">
+                  ⏱️ 24 horas por dia
+                </span>
+              </div>
+            </div>
+            <Link
+              href="/life24h"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-violet-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-violet-950/40 transition hover:bg-violet-500"
+            >
+              Abrir canais ao vivo →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <footer className="relative z-10 border-t border-white/5 px-5 py-6 text-center text-xs text-gray-500">
+        <div className="mx-auto mb-3 flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2">
+          <Link href="/feed" className="transition hover:text-zinc-300">
+            Feed
+          </Link>
+          <Link href="/life24h" className="transition hover:text-zinc-300">
+            LIFE24h ao vivo
+          </Link>
+          <Link href="/comunidades" className="transition hover:text-zinc-300">
+            Comunidades
+          </Link>
+          <Link href="/login" className="transition hover:text-zinc-300">
+            Entrar
+          </Link>
+        </div>
         © {new Date().getFullYear()} Conecta. Feito para aproximar pessoas.
       </footer>
     </main>

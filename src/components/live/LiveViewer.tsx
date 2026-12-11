@@ -18,7 +18,10 @@ function RoomView() {
           aria-hidden="true"
           className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-red-500/10 text-2xl"
         >
-          ●
+          <span className="relative flex h-3 w-3">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
+            <span className="relative inline-flex h-3 w-3 rounded-full bg-red-500" />
+          </span>
         </div>
         <h3 className="font-semibold text-white">
           Nenhum canal ao vivo no momento
@@ -27,6 +30,12 @@ function RoomView() {
           Quando alguém entrar ao vivo, o vídeo aparece aqui. A transmissão
           começa no app do iPhone.
         </p>
+        <a
+          href="#como-entrar"
+          className="mt-5 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.06] px-4 py-2.5 text-sm font-semibold text-zinc-100 transition hover:bg-white/10"
+        >
+          Ver como entrar ao vivo
+        </a>
       </div>
     );
   }
@@ -36,13 +45,26 @@ function RoomView() {
       {tracks.map((trackRef) => (
         <div
           key={trackRef.publication?.trackSid ?? trackRef.participant.identity}
-          className="overflow-hidden rounded-2xl border border-white/10 bg-black"
+          className="overflow-hidden rounded-2xl border border-white/10 bg-black shadow-lg shadow-black/30"
         >
-          <VideoTrack
-            trackRef={trackRef}
-            className="aspect-video w-full object-cover"
-          />
-          <p className="p-3 text-sm font-semibold">
+          <div className="relative">
+            <VideoTrack
+              trackRef={trackRef}
+              className="aspect-video w-full object-cover"
+            />
+            <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-red-600 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-lg">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
+              </span>
+              Ao vivo
+            </span>
+          </div>
+          <p className="flex items-center gap-2 p-3 text-sm font-semibold">
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 shrink-0 rounded-full bg-red-500"
+            />
             {trackRef.participant.name ||
               trackRef.participant.identity ||
               "Ao vivo"}
@@ -88,12 +110,26 @@ export default function LiveViewer({ room = "life24h" }: { room?: string }) {
   }, [room]);
 
   if (loading) {
-    return <p className="py-6 text-sm text-zinc-400">Conectando ao ao vivo...</p>;
+    return (
+      <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#09090f] px-6 py-8">
+        <span className="relative flex h-3 w-3 shrink-0">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-400 opacity-75" />
+          <span className="relative inline-flex h-3 w-3 rounded-full bg-violet-500" />
+        </span>
+        <p className="text-sm text-zinc-400">Conectando ao ao vivo...</p>
+      </div>
+    );
   }
 
   if (error || !token || !serverUrl) {
     return (
       <div className="rounded-2xl border border-dashed border-white/15 bg-[#09090f] px-6 py-10 text-center">
+        <div
+          aria-hidden="true"
+          className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-amber-500/10 text-2xl"
+        >
+          ⚠️
+        </div>
         <h3 className="font-semibold text-white">Ao vivo ainda não configurado</h3>
         <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-zinc-400">
           {error ||

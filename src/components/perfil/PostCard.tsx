@@ -5,11 +5,42 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import type { PostComPerfil } from "@/app/feed/page";
 import { updatePostContentAndImage } from "@/app/feed/actions";
+import { iniciais, tempoRelativo } from "@/lib/format";
 
 type Props = {
   post: PostComPerfil;
   currentUserId?: string;
 };
+
+function AvatarAutor({
+  nome,
+  url,
+  tamanho,
+}: {
+  nome: string;
+  url?: string | null;
+  tamanho: "md" | "sm";
+}) {
+  const base =
+    tamanho === "md" ? "h-10 w-10 text-sm" : "h-7 w-7 text-[11px]";
+  if (url) {
+    return (
+      <img
+        src={url}
+        alt={nome}
+        className={`${base} shrink-0 rounded-full object-cover ring-2 ring-white/10`}
+      />
+    );
+  }
+  return (
+    <span
+      aria-hidden="true"
+      className={`${base} grid shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 font-bold text-white`}
+    >
+      {iniciais(nome)}
+    </span>
+  );
+}
 
 export default function PostCard({ post, currentUserId }: Props) {
   const supabase = createClient();
@@ -45,6 +76,9 @@ export default function PostCard({ post, currentUserId }: Props) {
     hour: "2-digit",
     minute: "2-digit",
   }).format(new Date(post.created_at));
+
+  const nomeAutor = author?.full_name ?? "Usuário";
+  const tempoPost = tempoRelativo(post.created_at);
 
   // Limpa a URL temporaria do preview quando ela mudar ou o componente desmontar
   useEffect(() => {
@@ -230,24 +264,34 @@ export default function PostCard({ post, currentUserId }: Props) {
   }
 
   return (
-    <article className="flex flex-col gap-3 rounded-xl border p-4 shadow-sm">
-      <header className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <img
-            src={author?.avatar_url || "/default-avatar.png"}
-            alt={author?.full_name ?? "Usuario"}
-            className="h-10 w-10 rounded-full object-cover"
+    <article className="rounded-2xl border border-white/10 bg-[#11111a] p-4 shadow-lg shadow-black/10 sm:p-5">
+      <header className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <AvatarAutor
+            nome={nomeAutor}
+            url={author?.avatar_url}
+            tamanho="md"
           />
-          <div>
-            <p className="text-sm font-semibold">
-              {author?.full_name ?? "Usuario desconhecido"}
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold text-white">
+              {nomeAutor}
+              {author?.username && (
+                <span className="ml-1.5 font-normal text-zinc-500">
+                  @{author.username}
+                </span>
+              )}
             </p>
-            <p className="text-xs text-muted-foreground">{formattedDate}</p>
+            <p
+              className="text-xs text-zinc-500"
+              title={formattedDate}
+            >
+              {tempoPost}
+            </p>
           </div>
         </div>
 
         {isOwner && (
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-1">
             {!editing && (
               <button
                 onClick={() => {
@@ -257,7 +301,7 @@ export default function PostCard({ post, currentUserId }: Props) {
                   setRemoveImage(false);
                   setEditing(true);
                 }}
-                className="text-xs text-blue-500 hover:underline"
+                className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-400 transition hover:bg-white/[0.06] hover:text-white"
               >
                 Editar
               </button>
@@ -265,7 +309,7 @@ export default function PostCard({ post, currentUserId }: Props) {
             <button
               onClick={handleDelete}
               disabled={deleting}
-              className="text-xs text-red-500 hover:underline disabled:opacity-50"
+              className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-red-400 transition hover:bg-red-500/10 disabled:opacity-50"
             >
               {deleting ? "Excluindo..." : "Excluir"}
             </button>
@@ -274,11 +318,11 @@ export default function PostCard({ post, currentUserId }: Props) {
       </header>
 
       {editing ? (
-        <div className="flex flex-col gap-3">
+        <div className="mt-4 flex flex-col gap-3">
           <textarea
             value={editContent}
             onChange={(e) => setEditContent(e.target.value)}
-            className="w-full rounded-md border p-2 text-sm"
+            className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.04] p-3 text-sm text-white outline-none placeholder:text-zinc-500 focus:border-violet-400 focus:ring-4 focus:ring-violet-500/15"
             rows={3}
           />
 
@@ -288,12 +332,12 @@ export default function PostCard({ post, currentUserId }: Props) {
               <img
                 src={editImagePreview || post.image_url || ""}
                 alt="Preview"
-                className="max-h-72 w-full rounded-md object-cover"
+                className="max-h-72 w-full rounded-xl border border-white/10 object-cover"
               />
               <button
                 type="button"
                 onClick={handleRemoveImage}
-                className="absolute top-2 right-2 rounded bg-black/70 px-2 py-1 text-xs text-white hover:bg-black"
+                className="absolute top-2 right-2 rounded-full bg-black/70 px-3 py-1.5 text-xs font-medium text-white backdrop-blur transition hover:bg-black"
               >
                 Remover imagem
               </button>
@@ -301,13 +345,13 @@ export default function PostCard({ post, currentUserId }: Props) {
           )}
 
           {removeImage && (
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-zinc-500">
               A imagem sera removida ao salvar.
             </p>
           )}
 
           <div className="flex items-center gap-3">
-            <label className="text-xs text-blue-500 hover:underline cursor-pointer">
+            <label className="cursor-pointer rounded-full border border-violet-400/30 bg-violet-500/10 px-3 py-1.5 text-xs font-medium text-violet-200 transition hover:bg-violet-500/20">
               Trocar imagem
               <input
                 type="file"
@@ -318,44 +362,48 @@ export default function PostCard({ post, currentUserId }: Props) {
             </label>
           </div>
 
-          <div className="flex gap-3">
+          <div className="flex gap-2">
             <button
               onClick={handleSaveEdit}
               disabled={savingEdit}
-              className="text-sm text-green-600 hover:underline disabled:opacity-50"
+              className="rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-violet-500 disabled:opacity-50"
             >
               {savingEdit ? "Salvando..." : "Salvar"}
             </button>
             <button
               onClick={handleCancelEdit}
-              className="text-sm text-gray-500 hover:underline"
+              className="rounded-xl border border-white/10 px-4 py-2 text-sm font-medium text-zinc-300 transition hover:bg-white/[0.06]"
             >
               Cancelar
             </button>
           </div>
         </div>
       ) : (
-        <>
+        <div className="mt-3">
           {post.content && (
-            <p className="whitespace-pre-wrap text-sm">{post.content}</p>
+            <p className="whitespace-pre-wrap text-sm leading-6 text-zinc-200">
+              {post.content}
+            </p>
           )}
 
           {post.image_url && (
             <img
               src={post.image_url}
               alt="Imagem do post"
-              className="max-h-96 w-full rounded-md object-cover"
+              className="mt-3 max-h-96 w-full rounded-xl border border-white/10 object-cover"
             />
           )}
-        </>
+        </div>
       )}
 
-      <div className="flex items-center gap-4 border-t pt-3 text-sm">
+      <div className="mt-4 flex items-center gap-2 border-t border-white/5 pt-3">
         <button
           onClick={handleToggleLike}
           disabled={liking}
-          className={`flex items-center gap-1 disabled:opacity-50 ${
-            userLiked ? "text-red-500 font-semibold" : "text-gray-600"
+          className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition disabled:opacity-50 ${
+            userLiked
+              ? "bg-red-500/10 text-red-400"
+              : "text-zinc-400 hover:bg-white/[0.06] hover:text-white"
           }`}
         >
           {userLiked ? "❤️ Curtido" : "🤍 Curtir"} ({likes.length})
@@ -363,42 +411,49 @@ export default function PostCard({ post, currentUserId }: Props) {
 
         <button
           onClick={() => setShowComments((v) => !v)}
-          className="text-gray-600 hover:underline"
+          className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-zinc-400 transition hover:bg-white/[0.06] hover:text-white"
         >
-          💬 Comentarios ({comments.length})
+          💬 Comentários ({comments.length})
         </button>
       </div>
 
       {showComments && (
-        <div className="flex flex-col gap-3 border-t pt-3">
+        <div className="mt-3 flex flex-col gap-3 border-t border-white/5 pt-4">
           {comments.length > 0 ? (
-            comments.map((c) => (
-              <div key={c.id} className="flex items-start gap-2 text-sm">
-                <img
-                  src={c.profiles?.avatar_url || "/default-avatar.png"}
-                  alt={c.profiles?.full_name ?? "Usuario"}
-                  className="h-7 w-7 rounded-full object-cover"
-                />
-                <div className="flex-1">
-                  <p>
-                    <span className="font-semibold">
-                      {c.profiles?.full_name ?? "Usuario"}
-                    </span>{" "}
-                    {c.content}
-                  </p>
+            comments.map((c) => {
+              const nomeComentario =
+                c.profiles?.full_name ?? "Usuário";
+              return (
+                <div key={c.id} className="flex items-start gap-2.5 text-sm">
+                  <AvatarAutor
+                    nome={nomeComentario}
+                    url={c.profiles?.avatar_url}
+                    tamanho="sm"
+                  />
+                  <div className="min-w-0 flex-1 rounded-2xl rounded-tl-sm bg-white/[0.04] px-3.5 py-2.5">
+                    <p className="text-[13px] leading-5 text-zinc-200">
+                      <span className="mr-1.5 font-semibold text-white">
+                        {nomeComentario}
+                      </span>
+                      {c.content}
+                    </p>
+                  </div>
+                  {currentUserId === c.user_id && (
+                    <button
+                      onClick={() => handleDeleteComment(c.id)}
+                      aria-label="Excluir comentário"
+                      className="mt-1 shrink-0 rounded-lg px-2 py-1 text-xs font-medium text-red-400 transition hover:bg-red-500/10"
+                    >
+                      Excluir
+                    </button>
+                  )}
                 </div>
-                {currentUserId === c.user_id && (
-                  <button
-                    onClick={() => handleDeleteComment(c.id)}
-                    className="text-xs text-red-500 hover:underline"
-                  >
-                    Excluir
-                  </button>
-                )}
-              </div>
-            ))
+              );
+            })
           ) : (
-            <p className="text-xs text-gray-500">Nenhum comentario ainda.</p>
+            <p className="text-xs text-zinc-500">
+              Nenhum comentário ainda. Seja o primeiro a comentar.
+            </p>
           )}
 
           {currentUserId && (
@@ -407,8 +462,8 @@ export default function PostCard({ post, currentUserId }: Props) {
                 type="text"
                 value={commentText}
                 onChange={(e) => setCommentText(e.target.value)}
-                placeholder="Escreva um comentario..."
-                className="flex-1 rounded-md border px-3 py-1 text-sm"
+                placeholder="Escreva um comentário..."
+                className="min-w-0 flex-1 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-white outline-none placeholder:text-zinc-500 focus:border-violet-400 focus:ring-4 focus:ring-violet-500/15"
                 onKeyDown={(e) => {
                   if (e.key === "Enter") handleAddComment();
                 }}
@@ -416,7 +471,7 @@ export default function PostCard({ post, currentUserId }: Props) {
               <button
                 onClick={handleAddComment}
                 disabled={sendingComment}
-                className="text-sm text-blue-600 hover:underline disabled:opacity-50"
+                className="shrink-0 rounded-full bg-violet-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-violet-500 disabled:opacity-50"
               >
                 Enviar
               </button>

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #f4f4f6;
   --foreground: #171717;
 }
 
@@ -10,11 +10,20 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* LIFE24h — paleta da marca (tema escuro) */
+  --color-ink: #09090f;
+  --color-panel: #11111a;
+  --color-panel-2: #181822;
+  --color-brand: #8b5cf6;
+  --color-brand-strong: #7c3aed;
+  --color-brand-soft: #a78bfa;
+  --color-brand-teal: #2dd4bf;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #09090f;
     --foreground: #ededed;
   }
 }
@@ -22,7 +31,41 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", sans-serif;
+}
+
+::selection {
+  background: rgb(139 92 246 / 0.4);
+  color: #fff;
+}
+
+/* Barra de rolagem discreta, combinando com o tema escuro */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.18) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.18);
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Esconde a barra de rolagem de trilhos horizontais (stories, menus) */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .login-page {
@@ -885,20 +928,4 @@ body {
   .photo-caption {
     opacity: 1;
   }
-}
-.post-input {
-  color: #000 !important;
-  caret-color: #000;
-}
-
-.post-input::placeholder {
-  color: #666;
-}
-textarea {
-  color: #000 !important;
-  caret-color: #000;
-}
-
-textarea::placeholder {
-  color: #666;
 }
