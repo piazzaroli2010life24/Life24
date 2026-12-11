@@ -1,5 +1,7 @@
+"use client";
+
 import { useState, useRef } from "react";
-import { supabase } from "../../lib/supabase/client";
+import { createClient } from "@/lib/supabase/client";
 
 interface AvatarUploadProps {
   userId: string;
@@ -15,6 +17,8 @@ export default function AvatarUpload({
   const [uploading, setUploading] = useState(false);
   const [preview, setPreview] = useState<string | null>(currentAvatarUrl || null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const supabase = createClient();
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
