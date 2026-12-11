@@ -29,6 +29,18 @@ export default async function PerfilPage() {
   const username =
     profile?.username || user.user_metadata?.username || "";
 
+  const membroDesde = new Intl.DateTimeFormat("pt-BR", {
+    month: "long",
+    year: "numeric",
+  }).format(new Date(user.created_at));
+
+  const atalhos = [
+    { nome: "Minhas fotos", icone: "📷", href: "/fotos" },
+    { nome: "Amigos", icone: "👥", href: "/amigos" },
+    { nome: "LIFE24h ao vivo", icone: "📺", href: "/life24h" },
+    { nome: "Feed", icone: "📰", href: "/feed" },
+  ];
+
   return (
     <main className="min-h-screen bg-[#09090f] px-4 py-10 text-white sm:px-6">
       <div className="mx-auto max-w-3xl">
@@ -40,7 +52,19 @@ export default async function PerfilPage() {
         </Link>
 
         <section className="overflow-hidden rounded-3xl border border-white/10 bg-[#11111a] shadow-2xl shadow-black/20">
-          <div className="h-36 bg-gradient-to-r from-violet-800 via-purple-700 to-fuchsia-700 sm:h-48" />
+          <div className="relative h-36 overflow-hidden bg-gradient-to-r from-violet-800 via-purple-700 to-fuchsia-700 sm:h-48">
+            <div
+              aria-hidden="true"
+              className="absolute -right-10 -top-16 h-48 w-48 rounded-full bg-fuchsia-400/30 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-20 left-1/4 h-48 w-48 rounded-full bg-violet-400/30 blur-3xl"
+            />
+            <p className="absolute bottom-4 left-6 rounded-full bg-black/30 px-3 py-1 text-xs font-semibold text-white/90 backdrop-blur sm:left-9">
+              ✨ LIFE24h
+            </p>
+          </div>
 
           <div className="px-6 pb-8 sm:px-9">
             <div className="-mt-14 flex flex-col gap-5 sm:-mt-16 sm:flex-row sm:items-end sm:justify-between">
@@ -73,6 +97,22 @@ export default async function PerfilPage() {
               {username && (
                 <p className="mt-1 text-sm text-zinc-400">@{username}</p>
               )}
+              <p className="mt-2 flex items-center gap-1.5 text-xs text-zinc-500">
+                <span aria-hidden="true">📅</span> Membro desde {membroDesde}
+              </p>
+            </div>
+
+            <div className="mt-6 flex flex-wrap gap-2">
+              {atalhos.map((atalho) => (
+                <Link
+                  key={atalho.href}
+                  href={atalho.href}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-zinc-200 transition hover:border-violet-400/30 hover:bg-violet-500/10 hover:text-white"
+                >
+                  <span aria-hidden="true">{atalho.icone}</span>
+                  {atalho.nome}
+                </Link>
+              ))}
             </div>
 
             <div className="mt-7 border-t border-white/10 pt-6">
