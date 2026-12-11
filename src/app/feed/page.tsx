@@ -48,11 +48,11 @@ const itensMenu = [
 function MenuLateral() {
   return (
     <aside className="min-w-0 max-w-full overflow-hidden rounded-3xl border border-white/10 bg-[#11111a] p-3 shadow-xl shadow-black/20 sm:p-4">
-      <div className="mb-4 rounded-2xl bg-gradient-to-br from-violet-700 via-purple-600 to-fuchsia-600 p-4 text-white lg:mb-5">
+      <div className="mb-3 rounded-xl bg-gradient-to-br from-violet-700 via-purple-600 to-fuchsia-600 p-3 text-white">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70">
           Navegação
         </p>
-        <h2 className="mt-1 text-lg font-bold">Sua comunidade</h2>
+        <h2 className="mt-0.5 text-base font-bold">Sua comunidade</h2>
         <p className="mt-1 text-xs text-white/75">Tudo em um só lugar</p>
       </div>
 
@@ -208,21 +208,16 @@ export default async function FeedPage() {
     "por aqui";
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#09090f] px-4 py-5 text-white sm:px-6 lg:px-8">
+    <main className="min-h-screen overflow-x-hidden bg-[#09090f] px-4 py-4 text-white sm:px-6 lg:px-8">
       <div className="mx-auto w-full max-w-[1440px] min-w-0">
         <BuscaELogout />
 
         <section
           aria-label="Stories"
-          className="mt-5 rounded-2xl border border-white/10 bg-[#11111a] p-4 sm:p-5"
+          className="mt-4"
         >
-          <div className="mb-4 flex items-start justify-between gap-3">
-            <div>
-              <h2 className="text-lg font-bold">Stories</h2>
-              <p className="mt-1 text-sm text-zinc-400">
-                Momentos que desaparecem depois de um tempo
-              </p>
-            </div>
+          <div className="mb-2 flex items-center justify-between gap-3">
+            <h2 className="text-sm font-bold">Stories</h2>
             {(storiesData ?? []).length > 0 && (
               <span className="shrink-0 rounded-full bg-violet-500/10 px-3 py-1 text-xs font-semibold text-violet-200">
                 {(storiesData ?? []).length}{" "}
@@ -231,13 +226,13 @@ export default async function FeedPage() {
             )}
           </div>
 
-          <div className="no-scrollbar flex gap-4 overflow-x-auto pb-2">
+          <div className="no-scrollbar flex gap-3 overflow-x-auto pb-1">
             <Link
               href="/stories"
               aria-label="Criar um story"
-              className="flex w-20 shrink-0 flex-col items-center gap-2"
+              className="flex w-16 shrink-0 flex-col items-center gap-1.5"
             >
-              <span className="grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-violet-600 to-fuchsia-600 text-3xl text-white shadow-lg shadow-violet-950/40 ring-2 ring-violet-400/40 transition hover:scale-105">
+              <span className="grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-violet-600 to-fuchsia-600 text-2xl text-white shadow-lg shadow-violet-950/40 ring-2 ring-violet-400/40 transition hover:scale-105">
                 +
               </span>
               <span className="w-full truncate text-center text-xs text-zinc-300">
@@ -255,9 +250,9 @@ export default async function FeedPage() {
                   key={story.id}
                   href="/stories"
                   aria-label={`Abrir stories de ${nomeStory}`}
-                  className="flex w-20 shrink-0 flex-col items-center gap-2"
+                  className="flex w-16 shrink-0 flex-col items-center gap-1.5"
                 >
-                  <span className="h-16 w-16 rounded-full bg-gradient-to-tr from-violet-500 via-fuchsia-500 to-amber-400 p-[3px] transition hover:scale-105">
+                  <span className="h-14 w-14 rounded-full bg-gradient-to-tr from-violet-500 via-fuchsia-500 to-amber-400 p-[3px] transition hover:scale-105">
                     <span className="block h-full w-full overflow-hidden rounded-full bg-[#09090f] ring-2 ring-[#11111a]">
                       {story.media_type === "image" ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -283,64 +278,48 @@ export default async function FeedPage() {
           </div>
         </section>
 
-        <header className="relative mb-7 mt-5 overflow-hidden rounded-3xl border border-violet-300/10 bg-gradient-to-br from-[#241348] via-[#18112e] to-[#11111a] p-6 shadow-2xl shadow-violet-950/20 sm:p-8">
-          <div
-            aria-hidden="true"
-            className="absolute -right-16 -top-24 h-64 w-64 rounded-full bg-fuchsia-500/20 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute -bottom-28 right-1/3 h-56 w-56 rounded-full bg-violet-500/20 blur-3xl"
-          />
-
-          <div className="relative flex items-start justify-between gap-4">
-            <div className="max-w-2xl min-w-0">
-              <p className="mb-2 text-sm font-medium text-violet-200">
-                A vida acontece ao vivo.
-              </p>
-              <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                Olá, {nome} <span aria-hidden="true">👋</span>
-              </h1>
-              <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-300 sm:text-base">
-                Compartilhe seus momentos e acompanhe o que está acontecendo na
-                sua comunidade.
-              </p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                <Link
-                  href="/life24h"
-                  className="inline-flex items-center gap-2 rounded-full bg-red-500/15 px-3.5 py-2 text-xs font-semibold text-red-200 ring-1 ring-red-500/25 transition hover:bg-red-500/25"
-                >
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-red-400" />
-                  </span>
-                  Canais ao vivo
-                </Link>
-                <Link
-                  href="/comunidades"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3.5 py-2 text-xs font-semibold text-zinc-200 transition hover:bg-white/10"
-                >
-                  🌐 Explorar comunidades
-                </Link>
-              </div>
+        <header className="relative mb-4 mt-3 overflow-hidden rounded-2xl border border-violet-300/10 bg-gradient-to-r from-[#241348] via-[#18112e] to-[#11111a] px-4 py-3 sm:px-5">
+          <div className="relative flex flex-wrap items-center gap-x-4 gap-y-2">
+            <h1 className="text-lg font-bold tracking-tight">
+              Olá, {nome} <span aria-hidden="true">👋</span>
+            </h1>
+            <p className="hidden text-sm text-zinc-400 md:block">
+              A vida acontece ao vivo.
+            </p>
+            <div className="ml-auto flex flex-wrap items-center gap-2">
+              <Link
+                href="/life24h"
+                className="inline-flex items-center gap-2 rounded-full bg-red-500/15 px-3 py-1.5 text-xs font-semibold text-red-200 ring-1 ring-red-500/25 transition hover:bg-red-500/25"
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-red-400" />
+                </span>
+                Canais ao vivo
+              </Link>
+              <Link
+                href="/comunidades"
+                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-xs font-semibold text-zinc-200 transition hover:bg-white/10"
+              >
+                🌐 Explorar comunidades
+              </Link>
+              <Link
+                href="/notifications"
+                aria-label="Ver notificações"
+                title="Ver notificações"
+                className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/15 bg-white/10 text-base text-white transition hover:bg-violet-600 focus:outline-none focus:ring-2 focus:ring-violet-300"
+              >
+                <span aria-hidden="true">🔔</span>
+                <span
+                  aria-hidden="true"
+                  className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full border-2 border-[#21143d] bg-violet-400"
+                />
+              </Link>
             </div>
-
-            <Link
-              href="/notifications"
-              aria-label="Ver notificações"
-              title="Ver notificações"
-              className="relative grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/15 bg-white/10 text-2xl text-white shadow-lg transition hover:scale-105 hover:bg-violet-600 focus:outline-none focus:ring-2 focus:ring-violet-300"
-            >
-              <span aria-hidden="true">🔔</span>
-              <span
-                aria-hidden="true"
-                className="absolute right-0.5 top-0.5 h-3 w-3 rounded-full border-2 border-[#21143d] bg-violet-400"
-              />
-            </Link>
           </div>
         </header>
 
-        <div className="grid min-w-0 grid-cols-1 items-start gap-6 lg:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[220px_minmax(0,1fr)_250px]">
+        <div className="grid min-w-0 grid-cols-1 items-start gap-5 lg:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[200px_minmax(0,1fr)_240px]">
           <div className="min-w-0 lg:sticky lg:top-6">
             <MenuLateral />
           </div>
@@ -349,19 +328,16 @@ export default async function FeedPage() {
             aria-label="Feed de publicações"
             className="min-w-0 w-full"
           >
-            <div className="mb-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300">
-                Comunidade
-              </p>
-              <h2 className="mt-1 text-2xl font-bold">Seu feed</h2>
-              <p className="mt-1 text-sm text-zinc-400">
+            <div className="mb-3 flex items-baseline gap-3">
+              <h2 className="text-xl font-bold">Seu feed</h2>
+              <p className="text-sm text-zinc-400">
                 As publicações mais recentes
               </p>
             </div>
 
             <div
               id="criar-post"
-              className="scroll-mt-6 rounded-2xl border border-white/10 bg-[#11111a] p-4 shadow-lg shadow-black/10 sm:p-5"
+              className="scroll-mt-6 rounded-2xl border border-white/10 bg-[#11111a] p-4 shadow-lg shadow-black/10"
             >
               <div className="mb-4 flex items-center gap-3">
                 <span
@@ -380,7 +356,7 @@ export default async function FeedPage() {
               <CriarPostForm />
             </div>
 
-            <div className="mt-6 min-w-0 space-y-5">
+            <div className="mt-4 min-w-0 space-y-4">
               {posts && posts.length > 0 ? (
                 posts.map((post) => (
                   <PostCard
