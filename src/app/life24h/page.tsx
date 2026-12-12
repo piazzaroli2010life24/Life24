@@ -1,5 +1,6 @@
 import Link from "next/link";
 import LiveViewer from "@/components/live/LiveViewer";
+import ProdutoFixadoLive from "@/components/marketplace/ProdutoFixadoLive";
 import { createClient } from "@/lib/supabase/server";
 import { iniciais, tempoRelativo } from "@/lib/format";
 
@@ -33,7 +34,12 @@ const passos = [
   },
 ];
 
-export default async function Life24hPage() {
+export default async function Life24hPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ produto?: string }>;
+}) {
+  const { produto } = await searchParams;
   const supabase = await createClient();
 
   const { data: posts } = await supabase
@@ -149,6 +155,8 @@ export default async function Life24hPage() {
           <div className="mt-5">
             <LiveViewer />
           </div>
+
+          {produto && <ProdutoFixadoLive listingId={produto} />}
 
           <p className="mt-4 border-t border-white/5 pt-4 text-xs leading-5 text-zinc-500">
             A transmissão é feita pelo app do iPhone, com a câmera dos óculos
