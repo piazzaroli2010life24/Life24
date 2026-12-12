@@ -1,112 +1,60 @@
 import Link from "next/link";
+import { createClient } from "@/lib/supabase/server";
+import {
+  CATEGORIAS,
+  formatarBRL,
+  formatarLocal,
+  type Listing,
+} from "@/lib/marketplace";
 
-const products = [
-  {
-    name: "Fone sem fio Pulse",
-    category: "Eletrônicos",
-    price: "R$ 249,90",
-    oldPrice: "R$ 319,90",
-    condition: "Novo",
-    location: "São Paulo, SP",
-    image:
-      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85",
-    badge: "Oferta",
-  },
-  {
-    name: "Câmera instantânea",
-    category: "Fotografia",
-    price: "R$ 389,00",
-    oldPrice: "",
-    condition: "Usado — ótimo estado",
-    location: "Curitiba, PR",
-    image:
-      "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85",
-    badge: "Popular",
-  },
-  {
-    name: "Tênis urbano",
-    category: "Moda",
-    price: "R$ 199,90",
-    oldPrice: "",
-    condition: "Novo",
-    location: "Rio de Janeiro, RJ",
-    image:
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85",
-    badge: "",
-  },
-  {
-    name: "Cadeira de escritório",
-    category: "Casa e escritório",
-    price: "R$ 450,00",
-    oldPrice: "R$ 520,00",
-    condition: "Usado — bom estado",
-    location: "Belo Horizonte, MG",
-    image:
-      "https://images.unsplash.com/photo-1505797149-43b0069ec26b?auto=format&fit=crop&w=900&q=85",
-    badge: "Oferta",
-  },
-  {
-    name: "Relógio clássico",
-    category: "Acessórios",
-    price: "R$ 279,00",
-    oldPrice: "",
-    condition: "Novo",
-    location: "Porto Alegre, RS",
-    image:
-      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85",
-    badge: "",
-  },
-  {
-    name: "Mochila para viagem",
-    category: "Acessórios",
-    price: "R$ 159,90",
-    oldPrice: "",
-    condition: "Novo",
-    location: "Recife, PE",
-    image:
-      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85",
-    badge: "Popular",
-  },
-];
+function linkCategoria(categoria: string | null, q: string): string {
+  const params = new URLSearchParams();
+  if (q) params.set("q", q);
+  if (categoria) params.set("categoria", categoria);
+  const qs = params.toString();
+  return qs ? `/marketplace?${qs}` : "/marketplace";
+}
 
-const categories = [
-  "Todos",
-  "Eletrônicos",
-  "Moda",
-  "Casa e escritório",
-  "Acessórios",
-  "Fotografia",
-];
+export default async function MarketplacePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string; categoria?: string }>;
+}) {
+  const { q = "", categoria = "" } = await searchParams;
+  const busca = q.trim();
+  const categoriaValida = (CATEGORIAS as readonly string[]).includes(categoria)
+    ? categoria
+    : "";
 
-export default function MarketplacePage() {
+  const supabase = await createClient();
+  let query = supabase
+    .from("marketplace_listings")
+    .select("*")
+    .eq("status", "ativo")
+    .order("created_at", { ascending: false })
+    .limit(60);
+  if (busca) query = query.ilike("title", `%${busca}%`);
+  if (categoriaValida) query = query.eq("category", categoriaValida);
+
+  const { data, error } = await query;
+  const anuncios = (data ?? []) as Listing[];
+
   return (
-    <main className="min-h-screen bg-[#0b0d12] text-white">
+    <main className="min-h-screen bg-[#09090f] text-white">
       <div className="mx-auto flex max-w-7xl gap-6 px-4 py-6 sm:px-6">
         <aside className="hidden w-56 shrink-0 lg:block">
           <div className="sticky top-6 space-y-2">
             <Link
               href="/feed"
-              className="block rounded-xl px-4 py-3 text-sm text-gray-300 transition hover:bg-white/5 hover:text-white"
+              className="block rounded-xl px-4 py-3 text-sm text-zinc-300 transition hover:bg-white/5 hover:text-white"
             >
               🏠 <span className="ml-2">Início</span>
             </Link>
             <Link
-              href="/amigos"
-              className="block rounded-xl px-4 py-3 text-sm text-gray-300 transition hover:bg-white/5 hover:text-white"
+              href="/life24h"
+              className="block rounded-xl px-4 py-3 text-sm text-zinc-300 transition hover:bg-white/5 hover:text-white"
             >
-              👥 <span className="ml-2">Amigos</span>
-            </Link>
-            <Link
-              href="/reels"
-              className="block rounded-xl px-4 py-3 text-sm text-gray-300 transition hover:bg-white/5 hover:text-white"
-            >
-              🎬 <span className="ml-2">Reels</span>
-            </Link>
-            <Link
-              href="/jogos"
-              className="block rounded-xl px-4 py-3 text-sm text-gray-300 transition hover:bg-white/5 hover:text-white"
-            >
-              🎮 <span className="ml-2">Jogos</span>
+              📺 <span className="ml-2">Ao vivo</span>
             </Link>
             <Link
               href="/marketplace"
@@ -114,18 +62,31 @@ export default function MarketplacePage() {
             >
               🛍️ <span className="ml-2">Marketplace</span>
             </Link>
+            <Link
+              href="/marketplace/meus-anuncios"
+              className="block rounded-xl px-4 py-3 text-sm text-zinc-300 transition hover:bg-white/5 hover:text-white"
+            >
+              🏷️ <span className="ml-2">Meus anúncios</span>
+            </Link>
+            <Link
+              href="/marketplace/pedidos"
+              className="block rounded-xl px-4 py-3 text-sm text-zinc-300 transition hover:bg-white/5 hover:text-white"
+            >
+              📦 <span className="ml-2">Pedidos</span>
+            </Link>
 
-            <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="mt-8 rounded-2xl border border-white/10 bg-[#11111a] p-4">
               <p className="text-sm font-semibold">Venda na comunidade</p>
-              <p className="mt-2 text-xs leading-5 text-gray-400">
-                Publique um anúncio e mostre seu produto para outras pessoas.
+              <p className="mt-2 text-xs leading-5 text-zinc-400">
+                Anúncio simples, em 1 minuto. Taxa só quando vende: 5% no Pix,
+                9% no cartão.
               </p>
-              <button
-                type="button"
-                className="mt-4 w-full rounded-xl bg-violet-500 px-3 py-2.5 text-sm font-semibold transition hover:bg-violet-400"
+              <Link
+                href="/marketplace/novo"
+                className="mt-4 block w-full rounded-xl bg-violet-600 px-3 py-2.5 text-center text-sm font-semibold transition hover:bg-violet-500"
               >
                 + Criar anúncio
-              </button>
+              </Link>
             </div>
           </div>
         </aside>
@@ -134,136 +95,197 @@ export default function MarketplacePage() {
           <header className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
               <p className="text-sm text-violet-300">
-                Encontre algo especial perto de você
+                Compre e venda — inclusive ao vivo, pelos óculos
               </p>
               <h1 className="mt-1 text-3xl font-bold tracking-tight">
                 Marketplace
               </h1>
             </div>
 
-            <label className="flex w-full items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 sm:max-w-sm">
+            <form
+              method="GET"
+              action="/marketplace"
+              className="flex w-full items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 sm:max-w-sm"
+            >
               <span aria-hidden="true">🔎</span>
               <input
                 type="search"
+                name="q"
+                defaultValue={busca}
                 placeholder="Buscar produtos..."
                 aria-label="Buscar produtos"
-                className="w-full bg-transparent text-sm text-white outline-none placeholder:text-gray-500"
+                className="w-full bg-transparent text-sm text-white outline-none placeholder:text-zinc-500"
               />
-            </label>
+              {categoriaValida && (
+                <input type="hidden" name="categoria" value={categoriaValida} />
+              )}
+              <button
+                type="submit"
+                className="shrink-0 rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-semibold transition hover:bg-violet-500"
+              >
+                Buscar
+              </button>
+            </form>
           </header>
 
-          <div className="relative mb-8 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-violet-950 via-[#19142b] to-[#10121a] p-6 sm:p-9">
-            <div className="absolute -right-12 -top-20 h-64 w-64 rounded-full bg-violet-500/20 blur-3xl" />
-            <div className="relative max-w-xl">
-              <span className="rounded-full border border-violet-300/20 bg-violet-300/10 px-3 py-1 text-xs font-medium text-violet-200">
-                COMPRE E VENDA NA COMUNIDADE
-              </span>
-              <h2 className="mt-5 text-2xl font-bold sm:text-4xl">
-                Dê uma nova vida a algo especial
-              </h2>
-              <p className="mt-3 max-w-lg text-sm leading-6 text-gray-300">
-                Explore produtos de outras pessoas e encontre boas oportunidades
-                em um só lugar.
-              </p>
-              <button
-                type="button"
-                className="mt-6 rounded-xl bg-violet-500 px-5 py-3 text-sm font-semibold transition hover:bg-violet-400"
-              >
-                Criar anúncio
-              </button>
-            </div>
+          <div className="mb-6 flex flex-wrap gap-2">
+            <Link
+              href="/marketplace/novo"
+              className="rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold transition hover:bg-violet-500"
+            >
+              + Criar anúncio
+            </Link>
+            <Link
+              href="/marketplace/meus-anuncios"
+              className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-zinc-200 transition hover:bg-white/[0.07]"
+            >
+              🏷️ Meus anúncios
+            </Link>
+            <Link
+              href="/marketplace/pedidos"
+              className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-zinc-200 transition hover:bg-white/[0.07]"
+            >
+              📦 Pedidos
+            </Link>
           </div>
 
           <div className="mb-7 flex gap-2 overflow-x-auto pb-2">
-            {categories.map((category, index) => (
-              <button
-                key={category}
-                type="button"
+            <Link
+              href={linkCategoria(null, busca)}
+              className={`shrink-0 rounded-full px-4 py-2 text-sm transition ${
+                !categoriaValida
+                  ? "bg-white font-medium text-zinc-900"
+                  : "border border-white/10 bg-white/[0.03] text-zinc-300 hover:bg-white/10"
+              }`}
+            >
+              Todos
+            </Link>
+            {CATEGORIAS.map((cat) => (
+              <Link
+                key={cat}
+                href={linkCategoria(cat, busca)}
                 className={`shrink-0 rounded-full px-4 py-2 text-sm transition ${
-                  index === 0
-                    ? "bg-white text-gray-900"
-                    : "border border-white/10 bg-white/[0.03] text-gray-300 hover:bg-white/10"
+                  categoriaValida === cat
+                    ? "bg-white font-medium text-zinc-900"
+                    : "border border-white/10 bg-white/[0.03] text-zinc-300 hover:bg-white/10"
                 }`}
               >
-                {category}
-              </button>
+                {cat}
+              </Link>
             ))}
           </div>
 
-          <div className="mb-4 flex items-end justify-between">
-            <div>
-              <h2 className="text-xl font-semibold">Produtos para você</h2>
-              <p className="mt-1 text-sm text-gray-400">
-                Anúncios de demonstração, sem transações reais.
+          {error ? (
+            <div className="rounded-2xl border border-dashed border-white/15 bg-[#11111a] px-6 py-14 text-center">
+              <div aria-hidden="true" className="text-4xl">🛠️</div>
+              <h2 className="mt-4 text-lg font-semibold">
+                O marketplace está quase pronto
+              </h2>
+              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-zinc-400">
+                Falta um passo único: rodar o arquivo{" "}
+                <code className="rounded bg-white/10 px-1.5 py-0.5 text-zinc-200">
+                  supabase/marketplace.sql
+                </code>{" "}
+                no SQL Editor do Supabase. Depois disso os anúncios aparecem
+                aqui automaticamente.
               </p>
             </div>
-            <button
-              type="button"
-              className="hidden rounded-lg border border-white/10 px-3 py-2 text-sm text-gray-300 hover:bg-white/5 sm:block"
-            >
-              ⇅ Mais recentes
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {products.map((product) => (
-              <article
-                key={product.name}
-                className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] transition hover:-translate-y-1 hover:border-violet-400/40"
+          ) : anuncios.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-white/15 bg-[#11111a] px-6 py-14 text-center">
+              <div aria-hidden="true" className="text-4xl">🛍️</div>
+              <h2 className="mt-4 text-lg font-semibold">
+                {busca || categoriaValida
+                  ? "Nenhum anúncio encontrado"
+                  : "Ainda não há anúncios"}
+              </h2>
+              <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-zinc-400">
+                {busca || categoriaValida
+                  ? "Tente outra busca ou categoria."
+                  : "Seja a primeira pessoa a anunciar — leva 1 minuto."}
+              </p>
+              <Link
+                href="/marketplace/novo"
+                className="mt-5 inline-block rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-semibold transition hover:bg-violet-500"
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-gray-800">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={product.image}
-                    alt={`Imagem ilustrativa: ${product.name}`}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                  {product.badge && (
-                    <span className="absolute left-3 top-3 rounded-full border border-white/10 bg-black/60 px-2.5 py-1 text-xs font-medium backdrop-blur">
-                      {product.badge === "Oferta" ? "🏷️ Oferta" : "🔥 Popular"}
-                    </span>
-                  )}
-                  <button
-                    type="button"
-                    aria-label={`Salvar ${product.name}`}
-                    title="Salvar produto"
-                    className="absolute right-3 top-3 rounded-full border border-white/10 bg-black/50 px-2.5 py-1.5 text-white backdrop-blur transition hover:bg-black/70"
-                  >
-                    ♡
-                  </button>
-                </div>
+                Criar anúncio
+              </Link>
+            </div>
+          ) : (
+            <>
+              <h2 className="mb-4 text-xl font-semibold">
+                {categoriaValida || "Produtos para você"}
+                <span className="ml-2 text-sm font-normal text-zinc-400">
+                  {anuncios.length}{" "}
+                  {anuncios.length === 1 ? "anúncio" : "anúncios"}
+                </span>
+              </h2>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                {anuncios.map((anuncio) => {
+                  const foto = anuncio.image_urls?.[0];
+                  const local = formatarLocal(anuncio.city, anuncio.state);
+                  return (
+                    <article
+                      key={anuncio.id}
+                      className="group overflow-hidden rounded-2xl border border-white/10 bg-[#11111a] transition hover:-translate-y-1 hover:border-violet-400/40"
+                    >
+                      <Link href={`/marketplace/${anuncio.id}`} className="block">
+                        <div className="relative aspect-[4/3] overflow-hidden bg-zinc-800">
+                          {foto ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              src={foto}
+                              alt={anuncio.title}
+                              loading="lazy"
+                              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                            />
+                          ) : (
+                            <div
+                              aria-hidden="true"
+                              className="grid h-full w-full place-items-center bg-gradient-to-br from-violet-600/30 via-[#19142b] to-teal-500/20 text-5xl"
+                            >
+                              🛍️
+                            </div>
+                          )}
+                          {anuncio.is_demo && (
+                            <span className="absolute left-3 top-3 rounded-full border border-amber-300/30 bg-black/60 px-2.5 py-1 text-xs font-medium text-amber-200 backdrop-blur">
+                              Demonstração
+                            </span>
+                          )}
+                        </div>
 
-                <div className="p-4">
-                  <p className="text-xs text-gray-400">{product.category}</p>
-                  <h3 className="mt-1 font-semibold">{product.name}</h3>
+                        <div className="p-4">
+                          <p className="text-xs text-zinc-400">
+                            {anuncio.category}
+                          </p>
+                          <h3 className="mt-1 line-clamp-2 font-semibold">
+                            {anuncio.title}
+                          </h3>
+                          <p className="mt-3 text-lg font-bold">
+                            {formatarBRL(anuncio.price_cents)}
+                          </p>
+                          <p className="mt-2 text-xs text-zinc-400">
+                            {anuncio.condition}
+                            {local && <> · {local}</>}
+                          </p>
+                          <p className="mt-1 truncate text-xs text-zinc-500">
+                            por {anuncio.seller_name}
+                          </p>
+                          <span className="mt-4 block w-full rounded-xl border border-violet-400/20 bg-violet-500/10 px-4 py-2.5 text-center text-sm font-semibold text-violet-200 transition group-hover:bg-violet-500/20">
+                            Ver anúncio
+                          </span>
+                        </div>
+                      </Link>
+                    </article>
+                  );
+                })}
+              </div>
+            </>
+          )}
 
-                  <div className="mt-3 flex items-baseline gap-2">
-                    <span className="text-lg font-bold">{product.price}</span>
-                    {product.oldPrice && (
-                      <span className="text-xs text-gray-500 line-through">
-                        {product.oldPrice}
-                      </span>
-                    )}
-                  </div>
-
-                  <p className="mt-2 text-xs text-gray-400">
-                    {product.condition} · {product.location}
-                  </p>
-
-                  <button
-                    type="button"
-                    className="mt-4 w-full rounded-xl border border-violet-400/20 bg-violet-500/10 px-4 py-2.5 text-sm font-semibold text-violet-200 transition hover:bg-violet-500/20"
-                  >
-                    Ver anúncio
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <p className="mt-8 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-center text-xs leading-5 text-gray-400">
-            Página de demonstração: produtos, preços e localizações são
-            fictícios. Nenhuma compra ou anúncio é processado.
+          <p className="mt-8 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-center text-xs leading-5 text-zinc-400">
+            Fase de teste: as compras registram o pedido e a divisão de
+            valores, sem movimentar dinheiro real. Taxa LIFE24h: 5% no Pix,
+            9% no cartão.
           </p>
         </section>
       </div>
